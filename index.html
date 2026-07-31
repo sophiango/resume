@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia Ngo — Technical Support Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-mid: #334155;
+  --ink-light: #64748b;
+  --ink-faint: #94a3b8;
+  --accent: #c2410c;
+  --accent-warm: #ea580c;
+  --accent-soft: #fff7ed;
+  --accent-glow: rgba(194,65,12,0.15);
+  --rule: #e2e8f0;
+  --bg: #ffffff;
+  --bg-dark: #0f172a;
+  --bg-card: #f8fafc;
+  --radius: 8px;
+  --t: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:18px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background var(--t),padding var(--t),box-shadow var(--t);
+}
+nav.scrolled{
+  background:rgba(15,23,42,0.96);
+  backdrop-filter:blur(16px);
+  padding:12px 48px;
+  box-shadow:0 1px 40px rgba(0,0,0,0.3);
+}
+.nav-logo{
+  font-family:'DM Serif Display',serif;font-size:22px;
+  color:#fff;text-decoration:none;letter-spacing:-0.5px;
+}
+.nav-logo span{color:var(--accent-warm);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{
+  font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);text-decoration:none;
+  transition:color var(--t);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--accent-warm);}
+.nav-resume{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent-warm);border:1px solid rgba(194,65,12,0.4);
+  padding:6px 14px;border-radius:4px;text-decoration:none;
+  transition:var(--t);
+}
+.nav-resume:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;background:var(--bg-dark);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.45;}
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  max-width:840px;padding:0 24px;
+}
+.hero-tag{
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--accent-warm);
+  margin-bottom:22px;
+  opacity:0;animation:fadeUp 0.6s ease forwards 0.3s;
+}
+.hero-name{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(56px,10vw,100px);
+  color:#fff;line-height:1;letter-spacing:-2px;
+  margin-bottom:20px;
+  opacity:0;animation:fadeUp 0.6s ease forwards 0.5s;
+}
+.hero-name span{color:var(--accent-warm);}
+.hero-subtitle{
+  font-size:18px;color:rgba(255,255,255,0.55);font-weight:300;
+  margin-bottom:44px;min-height:28px;
+  opacity:0;animation:fadeUp 0.6s ease forwards 0.7s;
+}
+.hero-subtitle::after{
+  content:'|';color:var(--accent-warm);
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-cta{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.6s ease forwards 0.9s;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 30px;border-radius:4px;
+  font-family:'DM Mono',monospace;font-size:11.5px;font-weight:500;
+  letter-spacing:0.08em;text-decoration:none;
+  transition:var(--t);cursor:pointer;border:none;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent-warm);transform:translateY(-2px);box-shadow:0 10px 28px rgba(194,65,12,0.45);}
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25);}
+.btn-outline:hover{border-color:var(--accent-warm);color:var(--accent-warm);transform:translateY(-2px);}
+.hero-stats{
+  display:flex;justify-content:center;gap:56px;margin-top:72px;
+  opacity:0;animation:fadeUp 0.6s ease forwards 1.1s;
+}
+.stat-item{text-align:center;}
+.stat-num{
+  font-family:'DM Serif Display',serif;font-size:38px;
+  color:#fff;line-height:1;
+}
+.stat-label{
+  font-family:'DM Mono',monospace;font-size:9.5px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);margin-top:5px;
+}
+.stat-divider{width:1px;background:rgba(255,255,255,0.1);height:52px;align-self:center;}
+
+/* ── SECTION COMMON ── */
+section{padding:100px 24px;}
+.container{max-width:980px;margin:0 auto;}
+.section-eyebrow{
+  font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px;
+}
+.section-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(32px,5vw,50px);
+  color:var(--ink);line-height:1.1;letter-spacing:-1px;
+  margin-bottom:52px;
+}
+
+/* ── ABOUT ── */
+#about{background:#f8fafc;}
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:72px;align-items:start;}
+.about-text p{
+  font-size:15.5px;color:var(--ink-mid);line-height:1.75;
+  font-weight:300;margin-bottom:18px;
+}
+.about-text strong{color:var(--ink);font-weight:600;}
+.about-cards{display:flex;flex-direction:column;gap:14px;}
+.about-card{
+  background:#fff;border:1px solid var(--rule);
+  border-left:3px solid var(--accent);
+  padding:18px 22px;border-radius:0 var(--radius) var(--radius) 0;
+  transition:var(--t);
+}
+.about-card:hover{
+  border-left-color:var(--accent-warm);
+  box-shadow:0 6px 28px rgba(0,0,0,0.07);
+  transform:translateX(5px);
+}
+.ac-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:5px;
+}
+.ac-value{font-size:13.5px;font-weight:500;color:var(--ink);}
+
+/* ── EXPERIENCE ── */
+#experience{background:#fff;}
+.timeline{position:relative;padding-left:36px;}
+.timeline::before{
+  content:'';position:absolute;left:4px;top:10px;bottom:10px;
+  width:2px;background:linear-gradient(to bottom,var(--accent) 0%,rgba(194,65,12,0.1) 100%);
+}
+.tl-item{position:relative;margin-bottom:40px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-dot{
+  position:absolute;left:-39px;top:20px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);border:2px solid #fff;
+  box-shadow:0 0 0 3px var(--accent-glow);
+}
+.job-card{
+  background:var(--bg-card);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:24px 28px;
+  transition:var(--t);
+}
+.job-card:hover{
+  border-color:#fed7aa;
+  box-shadow:0 10px 40px rgba(194,65,12,0.08);
+  transform:translateY(-2px);
+}
+.jc-head{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;flex-wrap:wrap;gap:8px;
+  margin-bottom:4px;
+}
+.jc-title{font-size:15px;font-weight:600;color:var(--ink);}
+.jc-dates{
+  font-family:'DM Mono',monospace;font-size:10.5px;
+  color:var(--ink-faint);background:#f1f5f9;
+  padding:3px 11px;border-radius:20px;white-space:nowrap;
+}
+.jc-company{font-size:12.5px;color:var(--accent);font-weight:500;margin-bottom:14px;}
+.jc-bullets{list-style:none;}
+.jc-bullets li{
+  font-size:13px;color:var(--ink-mid);line-height:1.65;
+  padding-left:16px;position:relative;margin-bottom:6px;font-weight:300;
+}
+.jc-bullets li::before{
+  content:'›';position:absolute;left:0;
+  color:var(--accent);font-size:17px;line-height:1.15;
+}
+.jc-bullets strong{color:var(--ink);font-weight:500;}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg-dark);}
+#skills .section-eyebrow{color:var(--accent-warm);}
+#skills .section-title{color:#fff;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.skill-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius);padding:22px 24px;
+  transition:var(--t);
+}
+.skill-card:hover{
+  background:rgba(255,255,255,0.07);
+  border-color:rgba(194,65,12,0.35);
+}
+.sk-label{
+  font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+  letter-spacing:0.17em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:14px;
+}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.sk-tag{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:rgba(255,255,255,0.72);
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:5px 12px;border-radius:4px;transition:var(--t);
+}
+.sk-tag:hover,.sk-tag.ai{
+  background:rgba(194,65,12,0.2);
+  border-color:rgba(194,65,12,0.45);
+  color:#fb923c;
+}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg-card);}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+.edu-card{
+  background:#fff;border:1px solid var(--rule);
+  border-radius:var(--radius);padding:28px 30px;
+  position:relative;overflow:hidden;transition:var(--t);
+}
+.edu-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(to right,var(--accent),var(--accent-warm));
+}
+.edu-card:hover{box-shadow:0 10px 36px rgba(0,0,0,0.08);transform:translateY(-3px);}
+.edu-degree{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.3;}
+.edu-school{font-size:13.5px;color:var(--accent);font-weight:500;margin-bottom:4px;}
+.edu-year{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);}
+
+/* ── CONTACT ── */
+#contact{background:#fff;text-align:center;}
+#contact .section-title{margin-bottom:16px;}
+.contact-sub{
+  font-size:16px;color:var(--ink-light);font-weight:300;
+  max-width:440px;margin:0 auto;line-height:1.65;
+}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:44px;}
+.contact-link{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 26px;background:var(--bg-card);
+  border:1px solid var(--rule);border-radius:var(--radius);
+  text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;
+  transition:var(--t);
+}
+.contact-link:hover{
+  border-color:var(--accent);color:var(--accent);
+  box-shadow:0 6px 20px rgba(194,65,12,0.1);transform:translateY(-2px);
+}
+.contact-link svg{flex-shrink:0;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg-dark);padding:28px 24px;text-align:center;
+}
+.footer-text{
+  font-family:'DM Mono',monospace;font-size:10.5px;color:rgba(255,255,255,0.25);
+}
+.footer-text span{color:var(--accent-warm);}
+
+/* ── CHATBOT ── */
+#chat-bubble{position:fixed;bottom:28px;right:28px;z-index:1000;}
+#chat-toggle{
+  width:58px;height:58px;border-radius:50%;
+  background:var(--accent);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 28px rgba(194,65,12,0.45);
+  transition:var(--t);position:relative;
+}
+#chat-toggle:hover{background:var(--accent-warm);transform:scale(1.07);box-shadow:0 8px 36px rgba(194,65,12,0.55);}
+.chat-icon{font-size:23px;transition:var(--t);}
+.chat-ping{
+  position:absolute;top:-2px;right:-2px;
+  width:14px;height:14px;background:#22c55e;
+  border-radius:50%;border:2px solid #fff;
+  animation:pingPulse 1.8s ease-in-out infinite;
+}
+@keyframes pingPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.3);opacity:0.7;}}
+
+#chat-window{
+  position:absolute;bottom:70px;right:0;
+  width:360px;height:490px;
+  background:#fff;border-radius:16px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.16);
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--rule);
+  transform:scale(0.94) translateY(12px);
+  opacity:0;pointer-events:none;
+  transition:all 0.22s cubic-bezier(0.4,0,0.2,1);
+  transform-origin:bottom right;
+}
+#chat-window.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all;}
+
+.chat-header{
+  background:var(--bg-dark);padding:15px 20px;
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.chat-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-warm));
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.chat-header-name{font-size:13px;font-weight:600;color:#fff;}
+.chat-header-status{
+  font-family:'DM Mono',monospace;font-size:9.5px;color:#22c55e;
+  display:flex;align-items:center;gap:4px;margin-top:2px;
+}
+.chat-header-status::before{content:'';width:6px;height:6px;background:#22c55e;border-radius:50%;}
+
+.chat-messages{
+  flex:1;overflow-y:auto;padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;
+}
+.chat-messages::-webkit-scrollbar{width:3px;}
+.chat-messages::-webkit-scrollbar-track{background:transparent;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--rule);border-radius:2px;}
+
+.msg{
+  max-width:86%;padding:10px 14px;font-size:13px;line-height:1.55;
+  animation:msgIn 0.2s ease;
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+.msg.bot{
+  background:#f1f5f9;color:var(--ink-mid);
+  align-self:flex-start;border-radius:4px 12px 12px 12px;
+}
+.msg.user{
+  background:var(--accent);color:#fff;
+  align-self:flex-end;border-radius:12px 4px 12px 12px;
+}
+
+.typing-indicator{
+  display:flex;align-items:center;gap:4px;
+  padding:12px 14px;background:#f1f5f9;
+  border-radius:4px 12px 12px 12px;
+  width:fit-content;align-self:flex-start;
+}
+.typing-dot{
+  width:6px;height:6px;background:var(--ink-light);
+  border-radius:50%;animation:typeDot 1s ease-in-out infinite;
+}
+.typing-dot:nth-child(2){animation-delay:0.15s;}
+.typing-dot:nth-child(3){animation-delay:0.3s;}
+@keyframes typeDot{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+
+.chat-suggestions{
+  padding:9px 14px;display:flex;flex-wrap:wrap;gap:6px;
+  border-top:1px solid var(--rule);background:#fafafa;flex-shrink:0;
+}
+.sug-chip{
+  font-size:11px;padding:5px 10px;background:#fff;
+  border:1px solid var(--rule);border-radius:20px;
+  color:var(--ink-mid);cursor:pointer;transition:var(--t);white-space:nowrap;
+}
+.sug-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+
+.chat-input-row{
+  padding:11px 14px;display:flex;gap:8px;
+  border-top:1px solid var(--rule);flex-shrink:0;
+}
+#chat-input{
+  flex:1;padding:9px 14px;border:1px solid var(--rule);
+  border-radius:20px;font-family:'DM Sans',sans-serif;font-size:13px;
+  outline:none;transition:border-color var(--t);background:#f8fafc;
+}
+#chat-input:focus{border-color:var(--accent);background:#fff;}
+#chat-send{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--accent);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--t);flex-shrink:0;
+}
+#chat-send:hover{background:var(--accent-warm);}
+#chat-send svg{width:16px;height:16px;fill:#fff;}
+
+/* ── SCROLL ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:16px 20px;}
+  nav.scrolled{padding:12px 20px;}
+  .nav-links{gap:18px;}
+  .nav-resume{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .hero-stats{gap:28px;}
+  .stat-divider{display:none;}
+  #chat-window{width:calc(100vw - 48px);right:-8px;}
+}
+@media(max-width:480px){
+  .nav-links{display:none;}
+  .hero-stats{gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Sophia <span>Ngo</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:ngo_sophia@icloud.com" class="nav-resume">Hire Me</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Technical Support &amp; Escalation Engineer</div>
+    <h1 class="hero-name">Sophia <span>Ngo</span></h1>
+    <div class="hero-subtitle" id="hero-subtitle"></div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="count-years">0+</div>
+        <div class="stat-label">Years at Apple</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num" id="count-roles">0</div>
+        <div class="stat-label">Roles Held</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Systems Supported</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">About</div>
+    <div class="about-grid">
+      <div class="reveal-left">
+        <h2 class="section-title">Solving problems<br><em>people actually have</em></h2>
+        <p>Technical support and escalation professional with <strong>8+ years at Apple</strong>, diagnosing issues, building support tooling, and keeping large-scale systems running across Music, Media Products, and Vision Pro orgs.</p>
+        <p>Experience spans everything from resolving escalations across a <strong>10,000+ device environment</strong> to building the internal tools engineers and QA use to diagnose problems themselves. Comfortable translating between frustrated users, cross-functional teams, and the underlying technical systems.</p>
+        <p>Now focused on <strong>technical support and escalation engineering</strong> roles, where deep systems knowledge and clear communication matter more than writing code under pressure.</p>
+      </div>
+      <div class="about-cards reveal">
+        <div class="about-card">
+          <div class="ac-label">Now Pursuing</div>
+          <div class="ac-value">Technical support &amp; escalation engineering</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-label">Core Strengths</div>
+          <div class="ac-value">Troubleshooting · Systems diagnostics · Clear communication</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-label">Education</div>
+          <div class="ac-value">B.A. Psychology · M.S. Software Engineering</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-label">Open To</div>
+          <div class="ac-value">Remote · Silicon Valley · Vietnam / Asia-Pacific</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow">Experience</div>
+    <h2 class="section-title">Work History</h2>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="job-card">
+          <div class="jc-head">
+            <div class="jc-title">Technical Support &amp; Systems Reliability</div>
+            <div class="jc-dates">2024 – Present</div>
+          </div>
+          <div class="jc-company">Apple &nbsp;·&nbsp; Vision Pro Organization</div>
+          <ul class="jc-bullets">
+            <li>Built an automated monitoring and coordination system that catches issues and triggers fixes across staging environments before they escalate — replacing a fully manual, reactive process.</li>
+            <li>Co-built an internal support tool that aggregates data from multiple sources into one searchable place, cutting the time engineers and QA spend tracking down the root cause of an issue.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="job-card">
+          <div class="jc-head">
+            <div class="jc-title">Support &amp; Operations Manager</div>
+            <div class="jc-dates">2022 – 2024</div>
+          </div>
+          <div class="jc-company">Apple &nbsp;·&nbsp; Software Engineering Lab (SWE Lab)</div>
+          <ul class="jc-bullets">
+            <li>Led a team responsible for troubleshooting, upgrades, and issue resolution across Apple's largest internal hardware lab — <strong>10,000+ physical devices</strong>.</li>
+            <li>Shifted the team from reactive firefighting to proactive issue prevention through data-driven monitoring and process changes.</li>
+            <li>Built a real-time reporting pipeline (Splunk → dashboard) so leadership and the team always had current visibility into system health, without having to ask.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="job-card">
+          <div class="jc-head">
+            <div class="jc-title">Support Tools &amp; Diagnostics Engineer</div>
+            <div class="jc-dates">2020 – 2022</div>
+          </div>
+          <div class="jc-company">Apple &nbsp;·&nbsp; Apple Media Products</div>
+          <ul class="jc-bullets">
+            <li>Built internal tools that let QA, engineers, and managers self-serve diagnosis and validation of Play Activities data — replacing slow, manual spreadsheet-based troubleshooting.</li>
+            <li>Created a one-script environment setup, standardizing what had been an inconsistent, error-prone manual process for the whole team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="job-card">
+          <div class="jc-head">
+            <div class="jc-title">Backend &amp; Support Engineer — Apple Music Social</div>
+            <div class="jc-dates">2016 – 2020</div>
+          </div>
+          <div class="jc-company">Apple &nbsp;·&nbsp; Apple Music</div>
+          <ul class="jc-bullets">
+            <li>Supported and maintained <strong>Apple Music Friends</strong>, a social listening feature used by millions — including diagnosing and resolving backend issues affecting real users at scale.</li>
+            <li>Worked across a Java API gateway, Node.js backend, and Cassandra data layer, giving deep familiarity with how issues surface across a distributed system.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="container">
+    <div class="section-eyebrow">Toolkit</div>
+    <h2 class="section-title">Skills &amp; Strengths</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="sk-label">Troubleshooting &amp; Diagnostics</div>
+        <div class="sk-tags">
+          <span class="sk-tag ai">Root-cause analysis</span>
+          <span class="sk-tag ai">Escalation handling</span>
+          <span class="sk-tag ai">Systems debugging</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-label">Communication</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Cross-team coordination</span>
+          <span class="sk-tag">Translating technical issues for non-technical audiences</span>
+          <span class="sk-tag">Documentation</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-label">Systems Knowledge</div>
+        <div class="sk-tags">
+          <span class="sk-tag">APIs</span>
+          <span class="sk-tag">Kubernetes</span>
+          <span class="sk-tag">Kafka</span>
+          <span class="sk-tag">Cassandra</span>
+          <span class="sk-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-label">Monitoring &amp; Reporting</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Splunk</span>
+          <span class="sk-tag">Grafana</span>
+          <span class="sk-tag">Dashboards &amp; alerting</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-label">Scripting &amp; Automation</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Python</span>
+          <span class="sk-tag">Node.js</span>
+          <span class="sk-tag">Ticket &amp; workflow automation</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-label">Team Leadership</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Staff coordination</span>
+          <span class="sk-tag">Process design</span>
+          <span class="sk-tag">Training &amp; onboarding</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="container">
+    <div class="section-eyebrow">Education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">B.A. Psychology</div>
+        <div class="edu-school">Roger Williams University</div>
+        <div class="edu-year">2012</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">M.S. Software Engineering</div>
+        <div class="edu-school">San Jose State University</div>
+        <div class="edu-year">2015</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow">Let's Connect</div>
+    <h2 class="section-title reveal">Get in Touch</h2>
+    <p class="contact-sub reveal">
+      Open to roles in technical support, escalation engineering, and technical account management. Let's chat.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:ngo_sophia@icloud.com" class="contact-link reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        ngo_sophia@icloud.com
+      </a>
+      <a href="https://www.linkedin.com/in/sophia-ngo/" target="_blank" rel="noopener" class="contact-link reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        linkedin.com/in/sophia-ngo
+      </a>
+      <a href="https://github.com/sophiango" target="_blank" rel="noopener" class="contact-link reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        github.com/sophiango
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-text">
+    Sophia Ngo &nbsp;·&nbsp; Technical Support &amp; Escalation Engineering &nbsp;·&nbsp; 2025
+  </div>
+</footer>
+
+<!-- ── AI CHATBOT ── -->
+<div id="chat-bubble">
+  <div id="chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <div class="chat-header-name">Sophia's Assistant</div>
+        <div class="chat-header-status">Online · Ready to chat</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">Hi! Ask me anything about Sophia's experience, skills, or what she's looking for. 👋</div>
+    </div>
+    <div class="chat-suggestions">
+      <span class="sug-chip" onclick="sendSuggestion(this)">What did she do at Apple?</span>
+      <span class="sug-chip" onclick="sendSuggestion(this)">What are her skills?</span>
+      <span class="sug-chip" onclick="sendSuggestion(this)">Is she open to work?</span>
+      <span class="sug-chip" onclick="sendSuggestion(this)">Why technical support?</span>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask me about Sophia…" autocomplete="off" />
+      <button id="chat-send" onclick="handleSend()" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+  <button id="chat-toggle" onclick="toggleChat()" aria-label="Chat with Sophia's assistant">
+    <span class="chat-icon" id="chat-icon">💬</span>
+    <div class="chat-ping"></div>
+  </button>
+</div>
+
+<script>
+// ── NAV ──────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+const navLinks = document.querySelectorAll('.nav-links a');
+const allSections = document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  let cur = '';
+  allSections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+// ── SCROLL REVEALS ────────────────────────────────────
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.07 + 's';
+  revealObserver.observe(el);
+});
+
+// ── TYPEWRITER ────────────────────────────────────────
+const phrases = [
+  '8+ years resolving issues at Apple.',
+  'Technical support & escalation engineer.',
+  'Systems diagnostics · Root-cause analysis.',
+  'Turning frustration into fixed.',
+  'Open to technical support & support engineering roles.',
+];
+let pi = 0, ci = 0, deleting = false;
+const subtitleEl = document.getElementById('hero-subtitle');
+
+(function typeLoop() {
+  const phrase = phrases[pi];
+  subtitleEl.textContent = deleting ? phrase.slice(0, ci--) : phrase.slice(0, ci++);
+  if (!deleting && ci > phrase.length) { deleting = true; setTimeout(typeLoop, 2000); return; }
+  if (deleting && ci < 0) { deleting = false; ci = 0; pi = (pi + 1) % phrases.length; }
+  setTimeout(typeLoop, deleting ? 38 : 62);
+})();
+
+// ── CANVAS NEURAL NET ─────────────────────────────────
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas, { passive: true });
+
+const NUM_NODES = 65;
+const nodes = Array.from({ length: NUM_NODES }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 0.8,
+  vx: (Math.random() - 0.5) * 0.45,
+  vy: (Math.random() - 0.5) * 0.45,
+}));
+
+function drawCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) {
+        ctx.strokeStyle = `rgba(194,65,12,${(1 - d / 130) * 0.38})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+  }
+  nodes.forEach(n => {
+    ctx.fillStyle = 'rgba(251,146,60,0.75)';
+    ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    n.x += n.vx; n.y += n.vy;
+    if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+    if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+  });
+  requestAnimationFrame(drawCanvas);
+}
+drawCanvas();
+
+// ── COUNTER ANIMATION ─────────────────────────────────
+function animateCount(el, target, suffix) {
+  let cur = 0;
+  const step = target / 45;
+  const t = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = Math.floor(cur) + suffix;
+    if (cur >= target) clearInterval(t);
+  }, 28);
+}
+
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) {
+    animateCount(document.getElementById('count-years'), 8, '+');
+    animateCount(document.getElementById('count-roles'), 4, '');
+  }
+}, { threshold: 0.5 }).observe(document.querySelector('.hero-stats'));
+
+// ── CHATBOT ───────────────────────────────────────────
+let chatOpen = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chat-window').classList.toggle('open', chatOpen);
+  document.getElementById('chat-icon').textContent = chatOpen ? '✕' : '💬';
+  document.querySelector('.chat-ping').style.display = chatOpen ? 'none' : 'block';
+  if (chatOpen) setTimeout(() => document.getElementById('chat-input').focus(), 250);
+}
+
+const knowledge = {
+  overview: "Sophia Ngo is a technical support and escalation professional with 8+ years at Apple, spanning four roles in Music, Media Products, the hardware lab, and Vision Pro. She's diagnosed issues at every layer — from consumer-facing features used by millions to internal tooling and 10,000+ physical devices.",
+  current: "In her current role on the Vision Pro team (2024–present), Sophia built an automated monitoring system that catches issues and triggers fixes across staging environments before they escalate — replacing a slow, manual process. She also co-built an internal support tool that pulls together data from multiple sources so engineers and QA can diagnose problems faster.",
+  manager: "As Support & Operations Manager (2022–2024) at the SWE Lab, Sophia led a team troubleshooting and maintaining Apple's largest internal hardware lab: 10,000+ physical devices. She shifted the team from reactive firefighting to proactive issue prevention, and built a Splunk → dashboard pipeline for real-time system health visibility.",
+  mediaprod: "At Apple Media Products (2020–2022), Sophia built internal tools that let QA, engineers, and managers self-serve diagnosis of Play Activities data, replacing slow manual troubleshooting. She also standardized environment setup with a one-script bootstrapper, cutting down on inconsistent, error-prone manual configuration.",
+  music: "Sophia supported and helped maintain Apple Music Friends (2016–2020), a social listening feature used by millions — including diagnosing backend issues at scale across a Java API gateway, Node.js backend, and Cassandra data layer.",
+  skills: "Sophia's core toolkit:\n\n• Troubleshooting: root-cause analysis, escalation handling, systems debugging\n• Communication: cross-team coordination, translating technical issues for non-technical audiences\n• Systems knowledge: APIs, Kubernetes, Kafka, Cassandra, PostgreSQL\n• Monitoring: Splunk, Grafana, dashboards & alerting\n• Scripting: Python, Node.js, workflow automation\n• Leadership: staff coordination, process design, training",
+  education: "Sophia holds a B.A. in Psychology from Roger Williams University (2012) and an M.S. in Software Engineering from San Jose State University (2015). The psychology background is a real asset in support work — understanding how to communicate clearly with a frustrated or confused user is half the job.",
+  open: "Yes! Sophia is actively exploring new opportunities — especially technical support, escalation engineering, and technical account management roles. She's open to Silicon Valley, remote, or Vietnam/Asia-Pacific positions.",
+  contact: "📧 ngo_sophia@icloud.com\n💼 linkedin.com/in/sophia-ngo\n💻 github.com/sophiango",
+  ai: "Sophia is moving toward technical support and escalation engineering after 8+ years of hands-on engineering work. Her depth with distributed systems, APIs, and infrastructure means she can diagnose issues most support hires can't — she's not starting from scratch, she's redirecting deep technical skill toward a more people-facing role.",
+  strengths: "Sophia's standout strengths: she can actually read logs and understand distributed systems, not just follow a script — and she pairs that with real experience managing people and communicating across technical and non-technical audiences. That combination (deep technical fluency + people skills) is rare in support hiring.",
+  apple: "Sophia spent her entire professional career at Apple — 8+ years across Apple Music, Apple Media Products, SWE Lab, and Vision Pro. That's a lot of institutional depth in large-scale distributed systems, troubleshooting, and high-reliability infrastructure.",
+};
+
+const intents = [
+  { re: /current|vision pro|2024|present|automat|monitor/i,             key: 'current' },
+  { re: /manager|management|lab|swe lab|10k|10,000|lead|operations/i,   key: 'manager' },
+  { re: /media product|play activit|minikube|kafka|spark/i,             key: 'mediaprod' },
+  { re: /music|friends|social|cassandra|apple music/i,                  key: 'music' },
+  { re: /skill|tech|stack|troubleshoot|diagnos|kube|postgres|node|python/i, key: 'skills' },
+  { re: /edu|degree|school|univ|sjsu|san jose|psychology|study/i,       key: 'education' },
+  { re: /open|available|looking|hiring|job|role|opportun|work/i,        key: 'open' },
+  { re: /contact|email|reach|linkedin|github|link/i,                    key: 'contact' },
+  { re: /why|switch|transition|pivot|change|move/i,                     key: 'ai' },
+  { re: /strength|superpower|good at|best|standout|different|unique/i,  key: 'strengths' },
+  { re: /apple|career|history|background|experience|work|did she/i,     key: 'overview' },
+];
+
+const fallbacks = [
+  "That's a great question! Sophia is the best person to answer — reach her at ngo_sophia@icloud.com.",
+  "I'm not sure about that specific detail. Check her LinkedIn (linkedin.com/in/sophia-ngo) for more!",
+  "Hmm, outside my knowledge base. Drop Sophia a note at ngo_sophia@icloud.com — she'd love to chat.",
+];
+let fbIdx = 0;
+
+function getResponse(input) {
+  for (const { re, key } of intents) {
+    if (re.test(input)) return knowledge[key];
+  }
+  return fallbacks[fbIdx++ % fallbacks.length];
+}
+
+function appendMsg(text, type) {
+  const box = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.innerHTML = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTyping() {
+  const box = document.getElementById('chat-messages');
+  const d = document.createElement('div');
+  d.className = 'typing-indicator'; d.id = 'typing-ind';
+  d.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-ind');
+  if (t) t.remove();
+}
+
+function handleSend() {
+  const inp = document.getElementById('chat-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  appendMsg(text, 'user');
+  showTyping();
+  setTimeout(() => { removeTyping(); appendMsg(getResponse(text), 'bot'); }, 550 + Math.random() * 550);
+}
+
+function sendSuggestion(chip) {
+  document.getElementById('chat-input').value = chip.textContent;
+  handleSend();
+}
+
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleSend();
+});
+</script>
+</body>
+</html>
